@@ -1,30 +1,6 @@
-using Rotbarsch.Reqnroll.Core.Contracts.Settings;
-
 namespace Rotbarsch.Reqnroll.Services.Interfaces;
 
-public interface IRotbarschReqnrollSettingsService
+public interface IRotbarschReqnrollSettingsService: IGenericRotbarschReqnrollSettingsService
 {
-    /// <summary>
-    /// Returns configured global variables.
-    /// </summary>
-    /// <returns>All variables as defined in settings.</returns>
-    IEnumerable<SettingsVariable> GetVariables();
-
-    /// <summary>
-    /// Returns configured file redirects.
-    /// </summary>
-    /// <returns>All file redirects as defined in settings.</returns>
-    IEnumerable<FileRedirect> GetFileRedirects();
-
-    /// <summary>
-    /// Returns paths of all actually loaded settings files.
-    /// </summary>
-    /// <returns>List of file paths.</returns>
-    IEnumerable<string> GetLoadedSettingsFiles();
-
-    /// <summary>
-    /// Returns logging configuration.
-    /// </summary>
-    /// <returns>The logging configuration.</returns>
-    RotbarschReqnrollLoggingSettings GetLoggingSettings();
+    // Keep it as a stub; we only want this one to be used for DI, so we can inject the concrete implementation of the generic service.
 }
