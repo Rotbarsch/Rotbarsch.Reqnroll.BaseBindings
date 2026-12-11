@@ -10,45 +10,45 @@ namespace Rotbarsch.Reqnroll.Services;
 /// <typeparam name="T">Class representing the settings.</typeparam>
 public abstract class GenericRotbarschReqnrollSettingsService<T> where T : RotbarschReqnrollSettings, new()
 {
-    private readonly T _settings;
-    private readonly List<string> _loadedSettingsFiles = [];
-    private static readonly string SettingsFileName = "rotbarsch.reqnroll.json";
+    protected readonly T Settings;
+    protected readonly List<string> LoadedSettingsFiles = [];
+    protected const string SettingsFileName = "rotbarsch.reqnroll.json";
 
-    public GenericRotbarschReqnrollSettingsService()
+    protected GenericRotbarschReqnrollSettingsService()
     {
-        _settings = ConstructSettings();
+        Settings = ConstructSettings();
     }
-
+    
     /// <summary>
     /// Returns configured global variables.
     /// </summary>
     /// <returns>All variables as defined in settings.</returns>
-    public IEnumerable<SettingsVariable> GetVariables() => _settings.GlobalVariables;
+    public IEnumerable<SettingsVariable> GetVariables() => Settings.GlobalVariables;
 
     /// <summary>
     /// Returns configured file redirects.
     /// </summary>
     /// <returns>All file redirects as defined in settings.</returns>
-    public IEnumerable<FileRedirect> GetFileRedirects() => _settings.FileRedirects;
+    public IEnumerable<FileRedirect> GetFileRedirects() => Settings.FileRedirects;
 
     /// <summary>
     /// Returns logging configuration.
     /// </summary>
     /// <returns>The logging configuration.</returns>
-    public RotbarschReqnrollLoggingSettings GetLoggingSettings() => _settings.Logging;
+    public RotbarschReqnrollLoggingSettings GetLoggingSettings() => Settings.Logging;
 
     /// <summary>
     /// Returns paths of all actually loaded settings files.
     /// </summary>
     /// <returns>List of file paths.</returns>
-    public IEnumerable<string> GetLoadedSettingsFiles() => _loadedSettingsFiles;
+    public IEnumerable<string> GetLoadedSettingsFiles() => LoadedSettingsFiles;
 
     private T ConstructSettings()
     {
         if (!File.Exists(SettingsFileName)) return new T();
         var json = File.ReadAllText(SettingsFileName);
         var settingsObject = JObject.Parse(json) ?? JObject.FromObject(new T());
-        _loadedSettingsFiles.Add(SettingsFileName);
+        LoadedSettingsFiles.Add(SettingsFileName);
 
         if (settingsObject.TryGetValue("additionalConfigurationFiles", out var additionalConfigurationFilesToken))
         {
@@ -80,6 +80,6 @@ public abstract class GenericRotbarschReqnrollSettingsService<T> where T : Rotba
         }
 
         settingsObject.Merge(subObject, new JsonMergeSettings { MergeArrayHandling = MergeArrayHandling.Union });
-        _loadedSettingsFiles.Add(additionalContentFile);
+        LoadedSettingsFiles.Add(additionalContentFile);
     }
 }
