@@ -1,10 +1,10 @@
-using System.Text;
 using Rotbarsch.Reqnroll.Services.Interfaces;
+using System.Text;
 
 namespace Rotbarsch.Reqnroll.Services;
 
 /// <summary>
-/// Debug utiltiy service.
+/// Debug utility service.
 /// </summary>
 public class DebugUtilityService(IVariableService variableService) : IDebugUtilityService
 {
@@ -35,7 +35,7 @@ public class DebugUtilityService(IVariableService variableService) : IDebugUtili
     /// <inheritdoc />
     public string? SetVariable(string key, object? value)
     {
-        variableService.SetVariable(key,value?.ToString());
+        variableService.SetVariable(key, value?.ToString());
         return DumpVariable(key);
     }
 }

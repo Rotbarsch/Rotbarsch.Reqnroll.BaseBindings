@@ -20,6 +20,7 @@ public static class ServiceCollectionExtensions
             .AddScoped<IRandomDataService, RandomDataService>()
             .AddScoped<IStopwatchService, StopwatchService>()
             .AddScoped<ITestOutputLoggingService, TestOutputLoggingService>()
+            .AddScoped<ITestStateService, TestStateService>()
             .AddScoped<IVariableService, VariableService>()
             .AddScoped<IWaitService, WaitService>()
             .AddScoped<IXPathService, XPathService>();
