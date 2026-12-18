@@ -19,6 +19,7 @@ public static class ServiceCollectionExtensions
             .AddScoped<IRegExDriver, RegExDriver>()
             .AddScoped<IStopwatchDriver, StopwatchDriver>()
             .AddScoped<IStringDriver, StringDriver>()
+            .AddScoped<ITestStateDriver, TestStateDriver>()
             .AddScoped<IWaitDriver, WaitDriver>()
             .AddScoped<IXmlDriver, XmlDriver>();
 

@@ -1,6 +1,6 @@
+using NUnit.Framework;
 using Rotbarsch.Reqnroll.Drivers.Interfaces;
 using Rotbarsch.Reqnroll.Services.Interfaces;
-using NUnit.Framework;
 
 namespace Rotbarsch.Reqnroll.Drivers;
 
@@ -13,7 +13,6 @@ namespace Rotbarsch.Reqnroll.Drivers;
 /// <param name="variableService">Service used to access scenario variables.</param>
 public class StringDriver(IVariableService variableService) : IStringDriver
 {
-
     /// <summary>
     /// Appends the provided string to the value in the specified variable.
     /// </summary>
